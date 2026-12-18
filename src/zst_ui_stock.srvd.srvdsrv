@@ -1,0 +1,4 @@
+@EndUserText.label: 'Stock service'
+define service ZST_UI_STOCK {
+  expose ZST_C_Stock as Stock;
+}

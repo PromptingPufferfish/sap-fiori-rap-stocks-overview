@@ -1,0 +1,27 @@
+# Opt in to release files. Keep local databases, seeds, credentials,
+# editor settings, scripts, logs and generated archives out of Git.
+/*
+!/.abapgit.xml
+!/.gitignore
+!/README.md
+!/launchpad.json
+!/rapt/
+/rapt/*
+!/rapt/config.json
+!/src/
+/src/*
+!/src/package.devc.xml
+!/src/*.clas.abap
+!/src/*.clas.locals_imp.abap
+!/src/*.clas.xml
+!/src/*.tabl.astabl
+!/src/*.tabl.xml
+!/src/*.ddls.asddls
+!/src/*.ddls.xml
+!/src/*.ddlx.asddlxs
+!/src/*.ddlx.xml
+!/src/*.bdef.asbdef
+!/src/*.bdef.xml
+!/src/*.srvd.srvdsrv
+!/src/*.srvd.xml
+!/src/*.srvb.xml

@@ -1,0 +1,35 @@
+{
+  "title": "Launchpad",
+  "apps": [
+    {
+      "id": "stocksoverview",
+      "source": ".",
+      "url": "http://localhost:8080/"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Applications",
+      "tiles": [
+        {
+          "title": "Stocks Overview",
+          "app": "stocksoverview",
+          "intent": "Stock-manage",
+          "icon": "sap-icon://list",
+          "count": "Stock"
+        }
+      ]
+    },
+    {
+      "title": "Development tools",
+      "tiles": [
+        {
+          "title": "Service metadata",
+          "subtitle": "OData V4 $metadata",
+          "icon": "sap-icon://source-code",
+          "url": "http://localhost:8090/apps/stocksoverview/sap/opu/odata4/sap/zst_ui_stock_o4/srvd/sap/zst_ui_stock/0001/$metadata"
+        }
+      ]
+    }
+  ]
+}

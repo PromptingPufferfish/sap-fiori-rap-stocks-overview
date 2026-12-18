@@ -1,0 +1,56 @@
+managed implementation in class zbp_st_r_stock unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZST_R_Stock alias Stock
+persistent table zst_stock
+draft table zst_d_stock
+lock master total etag LastChangedAt
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) StockUUID;
+  field ( readonly ) Description, PriceEUR, PriceStatus, PriceCriticality, QuoteInfo, CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) ISIN;
+
+
+  determination fetchQuote on modify { create; field ISIN; }
+  validation validateISIN on save { create; field ISIN; }
+  determination assessPrice on modify { create; field PriceEUR, LowerEUR, UpperEUR; }
+  validation validateLimits on save { create; field LowerEUR, UpperEUR; }
+  static action refreshPrices;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation validateISIN; validation validateLimits; }
+
+  side effects {
+    field ISIN affects field Description, field PriceEUR, field QuoteInfo, field PriceStatus, field PriceCriticality;
+    field LowerEUR affects field PriceStatus, field PriceCriticality;
+    field UpperEUR affects field PriceStatus, field PriceCriticality;
+  }
+
+  mapping for zst_stock corresponding
+  {
+    StockUUID          = stock_uuid;
+    ISIN            = isin;
+    Description        = description;
+    PriceEUR = price_eur;
+    LowerEUR           = lower_eur;
+    UpperEUR           = upper_eur;
+    PriceStatus        = price_status;
+    PriceCriticality   = price_criticality;
+    QuoteInfo = quote_info;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

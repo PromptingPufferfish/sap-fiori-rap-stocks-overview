@@ -1,0 +1,58 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Stock',
+  typeNamePlural: 'Stocks Overview',
+  title: { type: #STANDARD, value: 'ISIN' },
+  description: { type: #STANDARD, value: 'Description' }
+}
+@UI.presentationVariant: [ { sortOrder: [ { by: 'ISIN', direction: #ASC } ] } ]
+annotate entity ZST_C_Stock with
+{
+  @UI.facet: [ { id: 'Stock', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Stock', position: 10 } ]
+  @UI.hidden: true
+  StockUUID;
+
+  @UI: { lineItem:       [ { position: 10, importance: #HIGH },
+                         { type: #FOR_ACTION, dataAction: 'refreshPrices', label: 'Refresh prices', position: 15 } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  ISIN;
+
+  @UI: { lineItem:       [ { position: 20, importance: #HIGH } ],
+         identification: [ { position: 20 } ] }
+  Description;
+
+  @UI: { lineItem:       [ { position: 30, importance: #HIGH } ], identification: [ { position: 30 } ] }
+  PriceEUR;
+
+  @UI: { lineItem: [ { position: 35, importance: #HIGH, criticality: 'PriceCriticality' } ],
+         identification: [ { position: 35, criticality: 'PriceCriticality' } ] }
+  PriceStatus;
+
+  @UI.hidden: true
+  PriceCriticality;
+
+  @UI: { lineItem: [ { position: 40 } ], identification: [ { position: 36 } ] }
+  LowerEUR;
+
+  @UI: { lineItem: [ { position: 50 } ], identification: [ { position: 37 } ] }
+  UpperEUR;
+
+  @UI: { lineItem: [ { position: 60 } ], identification: [ { position: 38 } ] }
+  QuoteInfo;
+
+  @UI.identification: [ { position: 40 } ]
+  CreatedBy;
+
+  @UI.identification: [ { position: 50 } ]
+  LastChangedAt;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}
